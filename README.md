@@ -68,7 +68,7 @@ All integrations are optional and configured via `.env` (or saved safely from th
 | `PORT` | HTTP server port | `8106` |
 | `HOST` | Bind address | `0.0.0.0` |
 | `APP_BASE_URL` | Base URL used in unsubscribe links | `http://localhost:8106` |
-| `DATABASE_URL` | SQLite path (or Postgres URI for scaling) | `sqlite:///./data/creator_crm.db` |
+| `DATABASE_URL` | SQLite database URI (`sqlite:///...`) | `sqlite:///./data/creator_crm.db` |
 | `DEMO_MODE` | `auto`, `true`, or `false` | `auto` (demo until a live key is set) |
 | `YOUTUBE_API_KEY` | YouTube Data API v3 (`google-api-python-client`) | Cached demo discovery |
 | `TIKTOK_MS_TOKEN` | TikTok `ms_token` cookie (`TikTokApi` optional `full` extra) | Demo discovery fallback |

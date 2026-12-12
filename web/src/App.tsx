@@ -41,7 +41,7 @@ export default function App() {
   const [refreshTick, setRefreshTick] = useState(0);
   const [dark, setDark] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem("occ_theme") || localStorage.getItem("fcc_theme");
+      const saved = localStorage.getItem("occ_theme");
       return saved ? saved === "dark" : true;
     } catch {
       return true;
