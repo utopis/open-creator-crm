@@ -6,7 +6,7 @@ cd "$SCRIPT_DIR"
 
 echo "🚀 Starting Open Creator CRM (Free Self-Hosted Creator Discovery & Seeding CRM)..."
 
-if [ ! -f .env ]; then
+if [ ! -f .env ] && [ -f .env.example ]; then
   echo "⚙️  First-time setup detected — copying .env.example to .env..."
   cp .env.example .env
 fi

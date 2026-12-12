@@ -14,14 +14,16 @@ node_modules/
 web/node_modules/
 web/dist/
 web/.vite/
+*.tsbuildinfo
 
 # Local data & generated binaries
+*.db
+*.sqlite*
 data/*.db
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm
-data/*.duckdb
-data/*.duckdb.wal
+data/*.duckdb*
 data/media/
 data/cache/
 

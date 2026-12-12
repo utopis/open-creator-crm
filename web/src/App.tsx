@@ -41,7 +41,7 @@ export default function App() {
   const [refreshTick, setRefreshTick] = useState(0);
   const [dark, setDark] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem("occ_theme");
+      const saved = localStorage.getItem("occ_theme") || localStorage.getItem("fcc_theme");
       return saved ? saved === "dark" : true;
     } catch {
       return true;
@@ -87,23 +87,28 @@ export default function App() {
   const bumpRefresh = () => setRefreshTick((t) => t + 1);
 
   return (
-    <div className="min-h-screen flex bg-zinc-50 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 transition-colors">
+    <div className="min-h-screen flex bg-zinc-50 dark:bg-transparent text-zinc-900 dark:text-zinc-100 transition-colors">
       {/* Sidebar */}
-      <aside className="w-60 shrink-0 hidden md:flex flex-col bg-white dark:bg-[#0c0c0f] border-r border-zinc-200 dark:border-zinc-800/80 sticky top-0 h-screen">
+      <aside className="w-60 shrink-0 hidden md:flex flex-col bg-white dark:bg-[#090b12]/90 dark:backdrop-blur-xl border-r border-zinc-200 dark:border-white/[0.06] sticky top-0 h-screen">
         {/* AI Commerce Wordmark + Product Name */}
-        <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800/80">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-500">
+        <div className="px-5 py-4 border-b border-zinc-200 dark:border-white/[0.06]">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-500/25 ring-1 ring-white/15 flex items-center justify-center text-white shrink-0">
               <Layers className="w-4 h-4" />
             </div>
-            <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">
-                AI Commerce
+            <div className="min-w-0">
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">
+                AI COMMERCE
               </div>
-              <div className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
+              <div className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight truncate">
                 Open Creator CRM
               </div>
             </div>
+          </div>
+          <div className="mt-2.5">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-[0.1em] bg-violet-500/15 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/25">
+              $0/MO OPEN SOURCE
+            </span>
           </div>
         </div>
 
@@ -116,10 +121,10 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                   active
-                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900/70 border border-transparent"
+                    ? "bg-gradient-to-r from-violet-500/20 to-indigo-500/10 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/30 shadow-sm"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/[0.04]"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -130,21 +135,21 @@ export default function App() {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="p-3 border-t border-zinc-200 dark:border-zinc-800/80 space-y-2">
+        <div className="p-3 border-t border-zinc-200 dark:border-white/[0.06] space-y-2">
           <button
             onClick={() => setDark((d) => !d)}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.05] transition-colors"
             aria-label="Toggle color theme"
           >
             <span>{dark ? "Obsidian Dark" : "Clean Light"}</span>
-            {dark ? <Moon className="w-3.5 h-3.5 text-emerald-400" /> : <Sun className="w-3.5 h-3.5 text-amber-500" />}
+            {dark ? <Moon className="w-3.5 h-3.5 text-violet-400" /> : <Sun className="w-3.5 h-3.5 text-amber-500" />}
           </button>
 
           <a
             href="https://ai-commerce-community.up.railway.app"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-[#141418] hover:bg-emerald-500/10 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.04] hover:bg-violet-500/10 border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:text-violet-600 dark:hover:text-violet-300 transition-colors"
           >
             <span>AI Commerce Community</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -155,10 +160,10 @@ export default function App() {
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 h-14 px-3 sm:px-6 flex items-center justify-between gap-2 bg-white/90 dark:bg-[#09090b]/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800/80">
+        <header className="sticky top-0 z-30 h-14 px-3 sm:px-6 flex items-center justify-between gap-2 bg-white/90 dark:bg-[#06070c]/80 backdrop-blur-xl border-b border-zinc-200 dark:border-white/[0.06]">
           <div className="flex items-center gap-2 min-w-0">
             {/* Mobile Brand + Nav Select */}
-            <div className="md:hidden w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-500 shrink-0">
+            <div className="md:hidden w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-500/25 ring-1 ring-white/15 flex items-center justify-center text-white shrink-0">
               <Layers className="w-4 h-4" />
             </div>
             <select

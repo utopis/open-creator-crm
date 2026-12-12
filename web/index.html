@@ -13,7 +13,7 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("occ_theme");
+          var saved = localStorage.getItem("occ_theme") || localStorage.getItem("fcc_theme");
           if (saved === "light") {
             document.documentElement.classList.remove("dark");
           } else {
@@ -23,7 +23,7 @@
       })();
     </script>
   </head>
-  <body class="bg-zinc-50 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-900 dark:selection:text-emerald-200 transition-colors">
+  <body class="bg-zinc-50 dark:bg-[#06070c] text-zinc-900 dark:text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-900 dark:selection:text-violet-200 transition-colors">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

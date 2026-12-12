@@ -22,6 +22,8 @@ Paste this single sentence into Claude Code, Antigravity, or Cursor:
 
 > *"Clone `https://github.com/utopis/open-creator-crm`, run `./start.sh`, and give me the local URL so I can open Open Creator CRM on port 8106 and start building my creator seeding pipeline."*
 
+> **Built-in AI Agent Skill:** This repo includes [`SKILL.md`](SKILL.md) and [`CLAUDE.md`](CLAUDE.md) so Claude Code, Antigravity, and Cursor can automatically boot the server, configure keys, discover & verify creators, enroll outreach sequences, and manage seeding drafts via the local REST API.
+
 ---
 
 ## Option 2 · 1-Command Terminal Setup (Mac / Linux)
@@ -68,7 +70,7 @@ All integrations are optional and configured via `.env` (or saved safely from th
 | `PORT` | HTTP server port | `8106` |
 | `HOST` | Bind address | `0.0.0.0` |
 | `APP_BASE_URL` | Base URL used in unsubscribe links | `http://localhost:8106` |
-| `DATABASE_URL` | SQLite database URI (`sqlite:///...`) | `sqlite:///./data/creator_crm.db` |
+| `DATABASE_URL` | SQLite path (or Postgres URI for scaling) | `sqlite:///./data/creator_crm.db` |
 | `DEMO_MODE` | `auto`, `true`, or `false` | `auto` (demo until a live key is set) |
 | `YOUTUBE_API_KEY` | YouTube Data API v3 (`google-api-python-client`) | Cached demo discovery |
 | `TIKTOK_MS_TOKEN` | TikTok `ms_token` cookie (`TikTokApi` optional `full` extra) | Demo discovery fallback |
@@ -112,6 +114,20 @@ Finding and seeding creators should be free. Scaling winning angles, UGC variati
 👉 **[Check out the AI Commerce Community →](https://ai-commerce-community.up.railway.app)**
 
 ---
+
+---
+
+## Unlock All 13+ Free E-Commerce Repos & Private AI Agent Skills
+
+This tool is just **1 of 13+ open-source e-commerce SaaS replacements** built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)** — covering Creative Analytics, 1st-Party Attribution, Store & Meta Ad Spy, GEO/SEO AI Search, AI Ad Ripper, Creator CRM, Landing Page Builder, MMM Budget Planner, Server-Side Tracking, AI Helpdesk, LTV Cohorts, AI Shopping Agent, and SMS Commerce.
+
+Inside the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)** you get:
+- **Every free & member-only e-commerce repo** in one place (with `SKILL.md` agent setups for Claude Code, Antigravity & Cursor)
+- **Private agentic ad-creation, AI B-roll, and one-shot creative workflows**
+- **50%+ off frontier AI models** and 40+ 8- and 9-figure operators sharing what is working right now
+
+👉 **[Join the AI Commerce Community for all our other repos →](https://ai-commerce-community.up.railway.app)**
+
 
 ## License & Attribution
 

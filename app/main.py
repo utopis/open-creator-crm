@@ -1843,9 +1843,8 @@ def serve_spa(full_path: str):
         raise HTTPException(status_code=404, detail="API endpoint not found")
 
     if WEB_DIST_DIR.exists():
-        web_dist_resolved = WEB_DIST_DIR.resolve()
         candidate = (WEB_DIST_DIR / full_path).resolve()
-        if full_path and candidate.is_file() and candidate.is_relative_to(web_dist_resolved):
+        if full_path and candidate.is_file() and str(candidate).startswith(str(WEB_DIST_DIR.resolve())):
             return FileResponse(candidate)
         index_file = WEB_DIST_DIR / "index.html"
         if index_file.exists():
